@@ -1,0 +1,22 @@
+﻿# Godot 4+ specific ignores
+.godot/
+*.translation
+*.import
+
+# Mono/C# specific ignores
+.mono/
+data_mono/
+mono_crash.*.json
+
+# Export templates and binaries
+export_presets.cfg
+builds/
+exports/
+
+# OS and Editor ignores
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,35 @@
+[
+    {
+        "source_monster": "egg_fauna",
+        "target_monster": "horn_calf",
+        "req_vitality": 10,
+        "req_wisdom": 0,
+        "req_strength": 10,
+        "req_dexterity": 0,
+        "req_intelligence": 0,
+        "req_trait_id": "",
+        "req_mood": ""
+    },
+    {
+        "source_monster": "horn_calf",
+        "target_monster": "power_bull",
+        "req_vitality": 40,
+        "req_wisdom": 0,
+        "req_strength": 80,
+        "req_dexterity": 0,
+        "req_intelligence": 0,
+        "req_trait_id": "",
+        "req_mood": ""
+    },
+    {
+        "source_monster": "seed_flora",
+        "target_monster": "palm_sprout",
+        "req_vitality": 10,
+        "req_wisdom": 10,
+        "req_strength": 0,
+        "req_dexterity": 0,
+        "req_intelligence": 0,
+        "req_trait_id": "",
+        "req_mood": ""
+    }
+]

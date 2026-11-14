@@ -1,0 +1,41 @@
+{
+    "boxing": {
+        "name": "Boxing",
+        "description": "Heavy physical training",
+        "energy_cost": 20,
+        "mood_cost": 5,
+        "primary_stat": "strength",
+        "min_primary_gain": 3,
+        "max_primary_gain": 5,
+        "secondary_stat": "vitality",
+        "min_secondary_gain": 1,
+        "max_secondary_gain": 3,
+        "tertiary_stat": "dexterity"
+    },
+    "running": {
+        "name": "Running",
+        "description": "Cardio training",
+        "energy_cost": 15,
+        "mood_cost": 3,
+        "primary_stat": "dexterity",
+        "min_primary_gain": 3,
+        "max_primary_gain": 5,
+        "secondary_stat": "vitality",
+        "min_secondary_gain": 1,
+        "max_secondary_gain": 3,
+        "tertiary_stat": "strength"
+    },
+    "study": {
+        "name": "Study",
+        "description": "Mental training",
+        "energy_cost": 15,
+        "mood_cost": 8,
+        "primary_stat": "intelligence",
+        "min_primary_gain": 3,
+        "max_primary_gain": 5,
+        "secondary_stat": "wisdom",
+        "min_secondary_gain": 1,
+        "max_secondary_gain": 3,
+        "tertiary_stat": ""
+    }
+}

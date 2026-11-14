@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Sawitmon"
+config/description="Mobile portrait monster raising simulator."
+run/main_scene="res://scenes/auth_scene/auth_scene.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+AuthSystem="*res://systems/auth_system.gd"
+DatabaseSystem="*res://systems/database_system.gd"
+SaveSystem="*res://systems/save_system.gd"
+StatSystem="*res://systems/stat_system.gd"
+MoodSystem="*res://systems/mood_system.gd"
+TraitSystem="*res://systems/trait_system.gd"
+EvolutionSystem="*res://systems/evolution_system.gd"
+GameManager="*res://systems/game_manager.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/window_width_override=360
+window/size/window_height_override=640
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

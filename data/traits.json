@@ -1,0 +1,44 @@
+{
+    "brave": {
+        "name": "Brave",
+        "category": "MAIN",
+        "description": "+10% strength gain",
+        "multipliers": {
+            "strength": 1.1,
+            "dexterity": 1.0,
+            "vitality": 1.0,
+            "intelligence": 1.0,
+            "wisdom": 1.0,
+            "all": 1.0
+        },
+        "training_efficiency": 1.0
+    },
+    "lazy": {
+        "name": "Lazy",
+        "category": "MAIN",
+        "description": "-15% training efficiency",
+        "multipliers": {
+            "strength": 1.0,
+            "dexterity": 1.0,
+            "vitality": 1.0,
+            "intelligence": 1.0,
+            "wisdom": 1.0,
+            "all": 1.0
+        },
+        "training_efficiency": 0.85
+    },
+    "alpha_gene": {
+        "name": "Alpha Gene",
+        "category": "HIDDEN",
+        "description": "+5% all stat growth",
+        "multipliers": {
+            "strength": 1.0,
+            "dexterity": 1.0,
+            "vitality": 1.0,
+            "intelligence": 1.0,
+            "wisdom": 1.0,
+            "all": 1.05
+        },
+        "training_efficiency": 1.0
+    }
+}

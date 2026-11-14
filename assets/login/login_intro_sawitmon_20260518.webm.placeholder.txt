@@ -1,0 +1,5 @@
+Replace this placeholder with the real login video:
+
+assets/login/login_intro_sawitmon_20260518.webm
+
+Do not rename this text file to .webm. A fake or empty .webm can create Godot import errors.

@@ -1,0 +1,32 @@
+{
+    "egg_fauna": {
+        "name": "Egg",
+        "kingdom": "FAUNA",
+        "stage": 1,
+        "sprite_path": "res://assets/sprites/egg_fauna.png"
+    },
+    "horn_calf": {
+        "name": "Horn Calf",
+        "kingdom": "FAUNA",
+        "stage": 2,
+        "sprite_path": "res://assets/sprites/horn_calf.png"
+    },
+    "power_bull": {
+        "name": "Power Bull",
+        "kingdom": "FAUNA",
+        "stage": 3,
+        "sprite_path": "res://assets/sprites/power_bull.png"
+    },
+    "seed_flora": {
+        "name": "Seed",
+        "kingdom": "FLORA",
+        "stage": 1,
+        "sprite_path": "res://assets/sprites/seed_flora.png"
+    },
+    "palm_sprout": {
+        "name": "Palm Sprout",
+        "kingdom": "FLORA",
+        "stage": 2,
+        "sprite_path": "res://assets/sprites/palm_sprout.png"
+    }
+}
