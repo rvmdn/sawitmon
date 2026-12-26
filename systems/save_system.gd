@@ -10,6 +10,7 @@ func save_game() -> void:
 		"stats": StatSystem.get_save_data(),
 		"mood": MoodSystem.get_save_data(),
 		"traits": TraitSystem.get_save_data(),
+		"evolution": EvolutionSystem.get_save_data(),
 		"game_state": GameManager.get_save_data()
 	}
 	
@@ -42,6 +43,8 @@ func load_game() -> bool:
 				MoodSystem.load_mood(save_data["mood"])
 			if save_data.has("traits"):
 				TraitSystem.load_traits(save_data["traits"])
+			if save_data.has("evolution"):
+				EvolutionSystem.load_evolution(save_data["evolution"])
 			if save_data.has("game_state"):
 				GameManager.load_game_state(save_data["game_state"])
 				

@@ -2,6 +2,7 @@ extends PanelContainer
 
 @onready var train_list: VBoxContainer = $VBoxContainer/TrainList
 @onready var close_btn: Button = $VBoxContainer/CloseBtn
+@onready var status_label: Label = $VBoxContainer/StatusLabel
 
 # Would be populated with training ids, dictionaries, or resources in a real game.
 var available_trainings: Array = []
@@ -12,6 +13,9 @@ func _ready() -> void:
 	
 func populate_list(trainings: Array) -> void:
 	available_trainings = trainings
+	status_label.text = "Energi: %d/%d" % [StatSystem.get_stat("energy"), StatSystem.get_stat("max_energy")]
+	if trainings.is_empty():
+		status_label.text = "Data latihan kosong (database gagal dimuat)."
 	
 	for child in train_list.get_children():
 		child.queue_free()
@@ -31,14 +35,21 @@ func _on_training_selected(training) -> void:
 
 	var success = GameManager.train(training_id)
 	if success:
-		print("Training started: ", _get_training_label(training))
+		status_label.text = "Latihan selesai: " + _get_training_label(training)
 		hide()
 	else:
-		print("Cannot train right now.")
+		# Alasan jujur di UI, bukan hanya print.
+		if MoodSystem.tiredness >= 90 or MoodSystem.current_mood == MoodSystem.MoodState.TIRED:
+			status_label.text = "Terlalu lelah. Tidur (Sleep) dulu untuk pulih."
+		else:
+			status_label.text = "Energi tidak cukup (%d). Tidur (Sleep) untuk memulihkan energi." % StatSystem.get_stat("energy")
 
 func _get_training_label(training) -> String:
 	if typeof(training) == TYPE_DICTIONARY:
-		return str(training.get("training_name", training.get("name", training.get("id", "Training"))))
+		var label: String = str(training.get("training_name", training.get("name", training.get("id", "Training"))))
+		if training.has("energy_cost"):
+			label += " (energi %d)" % int(training["energy_cost"])
+		return label
 	if typeof(training) == TYPE_STRING:
 		return training.capitalize()
 	if typeof(training) == TYPE_OBJECT:

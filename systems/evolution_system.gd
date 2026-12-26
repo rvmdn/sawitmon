@@ -2,8 +2,22 @@ extends Node
 
 signal monster_evolved(new_monster_id: String)
 
-# Current active monster species ID
-var current_monster_id: String = ""
+const DEFAULT_MONSTER_ID: String = "egg_fauna"
+
+# Current active monster species ID. Pemain baru mulai sebagai telur fauna.
+var current_monster_id: String = DEFAULT_MONSTER_ID
+
+func get_save_data() -> Dictionary:
+	return {"current_monster_id": current_monster_id}
+
+func load_evolution(data: Dictionary) -> void:
+	var saved_id: String = str(data.get("current_monster_id", ""))
+	if saved_id != "" and not DatabaseSystem.get_monster(saved_id).is_empty():
+		current_monster_id = saved_id
+	else:
+		if saved_id != "":
+			printerr("Saved monster id not in database, falling back to ", DEFAULT_MONSTER_ID, ": ", saved_id)
+		current_monster_id = DEFAULT_MONSTER_ID
 
 func check_evolution() -> void:
 	if current_monster_id == "":

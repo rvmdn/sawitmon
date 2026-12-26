@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scenes/home_scene/home_scene.gd" id="1"]
 [ext_resource type="PackedScene" path="res://ui/options_menu/options_menu.tscn" id="2"]
@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/action_evolution_mockup_20260518.png" id="14"]
 [ext_resource type="Texture2D" path="res://assets/ui/action_clean_mockup_20260518.png" id="15"]
 [ext_resource type="Texture2D" path="res://assets/ui/action_settings_mockup_20260518.png" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/monster_scene/monster_scene.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://ui/training_menu/training_menu.tscn" id="18"]
 
 [node name="HomeScene" type="Control"]
 layout_mode = 3
@@ -80,6 +82,7 @@ color = Color(0.309804, 0.454902, 0.2, 0.35)
 position = Vector2(360, 600)
 
 [node name="MonsterMockup" type="TextureRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -96,6 +99,9 @@ texture = ExtResource("6")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="MonsterScene" parent="." instance=ExtResource("17")]
+position = Vector2(360, 600)
+
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="HeaderTitle" type="Label" parent="UI"]
@@ -107,6 +113,29 @@ theme = ExtResource("4")
 theme_override_colors/font_color = Color(0.0784314, 0.215686, 0.117647, 1)
 theme_override_font_sizes/font_size = 34
 text = "Sawitmon"
+
+[node name="MonsterNameLabel" type="Label" parent="UI"]
+offset_left = 32.0
+offset_top = 92.0
+offset_right = 688.0
+offset_bottom = 140.0
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0.0784314, 0.215686, 0.117647, 1)
+theme_override_font_sizes/font_size = 30
+text = "Monster"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="UI"]
+offset_left = 32.0
+offset_top = 760.0
+offset_right = 688.0
+offset_bottom = 824.0
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0.0784314, 0.215686, 0.117647, 1)
+theme_override_font_sizes/font_size = 26
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="StatPanel" parent="UI" instance=ExtResource("3")]
 offset_left = 32.0
@@ -199,4 +228,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="OptionsMenu" parent="UI" instance=ExtResource("2")]
+visible = false
+
+[node name="TrainingMenu" parent="UI" instance=ExtResource("18")]
 visible = false

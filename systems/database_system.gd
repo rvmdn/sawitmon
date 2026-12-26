@@ -1,6 +1,7 @@
 extends Node
 
-const ENCYCLOPEDIA_PATH: String = "F:/Project/Android/Sawitmon Encyclopedia/"
+# Data ensiklopedia ikut di dalam proyek agar tersedia di semua platform.
+const ENCYCLOPEDIA_PATH: String = "res://data/"
 
 var traits_db: Dictionary = {}
 var training_db: Dictionary = {}
@@ -21,8 +22,16 @@ func load_all_databases() -> void:
 	if evos != null:
 		evolutions_db = evos
 		
+	var failures: Array[String] = []
+	if traits_db.is_empty(): failures.append("traits.json")
+	if training_db.is_empty(): failures.append("training.json")
+	if monsters_db.is_empty(): failures.append("monsters.json")
+	if evolutions_db.is_empty(): failures.append("evolutions.json")
+	if failures.is_empty():
+		print("Encyclopedia Database Loaded: %d monsters, %d trainings, %d traits, %d evolutions" % [monsters_db.size(), training_db.size(), traits_db.size(), evolutions_db.size()])
+	else:
+		printerr("Encyclopedia Database INCOMPLETE, failed/empty: ", ", ".join(failures))
 	database_loaded.emit()
-	print("Encyclopedia Database Loaded Successfully")
 
 func _load_json_dict(filename: String) -> Dictionary:
 	var full_path = ENCYCLOPEDIA_PATH + filename
@@ -31,6 +40,9 @@ func _load_json_dict(filename: String) -> Dictionary:
 		return {}
 		
 	var file = FileAccess.open(full_path, FileAccess.READ)
+	if file == null:
+		printerr("Cannot open database file: ", full_path, " error=", FileAccess.get_open_error())
+		return {}
 	var content = file.get_as_text()
 	file.close()
 	
@@ -52,6 +64,9 @@ func _load_json_array(filename: String) -> Array:
 		return []
 		
 	var file = FileAccess.open(full_path, FileAccess.READ)
+	if file == null:
+		printerr("Cannot open database file: ", full_path, " error=", FileAccess.get_open_error())
+		return []
 	var content = file.get_as_text()
 	file.close()
 	

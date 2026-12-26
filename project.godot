@@ -16,8 +16,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Sawitmon"
 config/description="Mobile portrait monster raising simulator."
-run/main_scene="res://scenes/auth_scene/auth_scene.tscn"
-config/features=PackedStringArray("4.6", "Forward Plus")
+# MVP offline: gerbang auth mock dilewati, langsung ke home.
+# Untuk mengembalikan login, arahkan lagi ke scenes/auth_scene/auth_scene.tscn.
+run/main_scene="res://scenes/home_scene/home_scene.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -42,4 +44,6 @@ window/handheld/orientation=1
 
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0

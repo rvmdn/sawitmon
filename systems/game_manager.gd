@@ -24,8 +24,14 @@ func start_game() -> void:
 	
 	game_started.emit()
 
+const ENERGY_REGEN_PER_HOUR: int = 10
+const SLEEP_ENERGY_RESTORE: int = 50
+
 func advance_time(minutes: int) -> void:
 	current_time += minutes
+	# Energi pulih seiring waktu agar training tidak soft-lock permanen.
+	if minutes > 0:
+		StatSystem.add_stat("energy", int(round(float(minutes) / 60.0 * ENERGY_REGEN_PER_HOUR)))
 	
 	# Passive drain over time
 	if current_time % 120 == 0: # Every 2 hours
@@ -42,13 +48,15 @@ func train(training_id: String) -> bool:
 		print("Training ID not found: ", training_id)
 		return false
 		
+	# Validasi dulu, konsumsi belakangan: gagal validasi tidak boleh
+	# menghanguskan energi pemain.
+	if MoodSystem.current_mood == MoodSystem.MoodState.TIRED or MoodSystem.tiredness >= 90:
+		print("Too tired to train! Rest (Sleep) first.")
+		return false
+
 	var energy_cost = training_data.get("energy_cost", 10)
 	if not StatSystem.consume_energy(energy_cost):
-		print("Not enough energy to train!")
-		return false
-		
-	if MoodSystem.current_mood == MoodSystem.MoodState.TIRED or MoodSystem.tiredness >= 90:
-		print("Too tired to train!")
+		print("Not enough energy to train! Rest (Sleep) to recover.")
 		return false
 		
 	var mood_cost = training_data.get("mood_cost", 5)
@@ -68,16 +76,20 @@ func train(training_id: String) -> bool:
 	if primary_stat != "": StatSystem.add_stat(primary_stat, primary_gain)
 	if secondary_stat != "": StatSystem.add_stat(secondary_stat, secondary_gain)
 	
+	var tertiary_gain: int = 0
 	if tertiary_stat != "":
-		var tertiary_gain = int(randi_range(training_data.get("min_secondary_gain", 1), training_data.get("max_secondary_gain", 3)) * eff * TraitSystem.get_stat_multiplier(tertiary_stat))
+		tertiary_gain = int(randi_range(training_data.get("min_secondary_gain", 1), training_data.get("max_secondary_gain", 3)) * eff * TraitSystem.get_stat_multiplier(tertiary_stat))
 		StatSystem.add_stat(tertiary_stat, tertiary_gain)
 		
 	advance_time(60) # Training takes 1 hour
 	
 	var results = {
+		"training_id": training_id,
 		primary_stat: primary_gain,
 		secondary_stat: secondary_gain
 	}
+	if tertiary_stat != "" and tertiary_stat != primary_stat and tertiary_stat != secondary_stat:
+		results[tertiary_stat] = tertiary_gain
 	training_completed.emit(results)
 	return true
 
